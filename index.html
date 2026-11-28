@@ -1,0 +1,1074 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Adapta la página a celulares y tablets. -->
+  <meta name="description" content="Simulador educativo e interactivo del algoritmo criptográfico RSA."> 
+  <title>CryptoLab | Laboratorio de criptografía</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"> <!-- Carga las tipografías. -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+     <!-- == BARRA LATERAL DE NAVEGACIÓN ======== -->
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="overview" aria-label="Ir al inicio de RSA CryptoLab">
+        <span class="brand-mark"><i data-lucide="shield-check"></i></span>
+        <span><strong><em>CryptoLab</em></strong><small>LABORATORIO DIGITAL</small></span>
+      </a>
+      <div class="sidebar-label">ESPACIO DE TRABAJO</div>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-view="overview"><i data-lucide="layout-dashboard"></i><span>Inicio</span></button>
+        <button class="nav-link" data-view="keys"><i data-lucide="key-round"></i><span>Generador de claves</span></button> 
+        <button class="nav-link" data-view="encrypt"><i data-lucide="lock"></i><span>Cifrado de mensajes</span></button> 
+        <button class="nav-link" data-view="decrypt"><i data-lucide="unlock"></i><span>Descifrado de mensajes</span></button> 
+        <button class="nav-link" data-view="math"><i data-lucide="calculator"></i><span>Laboratorio matemático</span></button>
+        <button class="nav-link" data-view="learn"><i data-lucide="graduation-cap"></i><span>Aprender RSA</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+      </div>
+    </aside>
+
+    <!-- ===CONTENIDO PRINCIPAL ========== -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong id="breadcrumbCurrent">Inicio</strong></div>
+      </header>
+
+       <!-- == PANTALLA 1: INICIO ====== -->
+      <section class="view active-view" id="view-overview">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> MATEMÁTICA COMPUTACIONAL · UNIDAD 1</div>
+            <h1>Explora la criptografía <span>RSA.</span></h1>
+            <p>Aprende, cifra y descifra mensajes paso a paso.</p>
+            <button class="btn btn-primary" data-go="keys">Comenzar <i data-lucide="arrow-up-right"></i></button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-lock"><i data-lucide="shield-check"></i></div>
+            <span class="float-chip chip-one">e · d</span><span class="float-chip chip-two">mod n</span><span class="float-chip chip-three">RSA</span>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><span class="eyebrow">RECORRIDO DE APRENDIZAJE</span><h2>¿Qué puedes hacer?</h2></div><span class="muted small">Cinco herramientas disponibles</span></div>
+         <!-- las cinco tarjetas -->
+        <div class="feature-grid">
+          <button class="feature-card" data-go="keys"><span class="feature-icon blue"><i data-lucide="key-round"></i></span><span class="feature-number">01 / CLAVES</span><strong>Generador de claves</strong><p>Calcula los parámetros públicos y privados de RSA.</p><span class="card-arrow"><i data-lucide="arrow-up-right"></i></span></button>
+          <button class="feature-card" data-go="encrypt"><span class="feature-icon violet"><i data-lucide="lock"></i></span><span class="feature-number">02 / CIFRADO</span><strong>Cifrado de mensajes</strong><p>Transforma texto en valores numéricos cifrados.</p><span class="card-arrow"><i data-lucide="arrow-up-right"></i></span></button>
+          <button class="feature-card" data-go="decrypt"><span class="feature-icon green"><i data-lucide="unlock"></i></span><span class="feature-number">03 / DESCIFRADO</span><strong>Descifrado de mensajes</strong><p>Usa la clave privada para recuperar las letras originales.</p><span class="card-arrow"><i data-lucide="arrow-up-right"></i></span></button>
+          <button class="feature-card" data-go="math"><span class="feature-icon amber"><i data-lucide="calculator"></i></span><span class="feature-number">04 / MATEMÁTICA</span><strong>Laboratorio matemático</strong><p>Resuelve operaciones clave de RSA.</p><span class="card-arrow"><i data-lucide="arrow-up-right"></i></span></button>
+          <button class="feature-card" data-go="learn"><span class="feature-icon violet"><i data-lucide="graduation-cap"></i></span><span class="feature-number">05 / APRENDIZAJE</span><strong>Aprender RSA</strong><p>Conoce el proceso, revisa ejemplos y practica.</p><span class="card-arrow"><i data-lucide="arrow-up-right"></i></span></button> <!-- Nueva quinta tarjeta de acceso. -->
+        </div>
+
+        <div class="bottom-grid">
+          <article class="panel learning-panel"><div class="panel-title"><span class="feature-icon blue"><i data-lucide="book-open"></i></span><div><h3>RSA en pocas palabras</h3><p>Un sistema de criptografía de clave pública.</p></div></div><div class="flow-steps"><div><span>01</span><strong>Generar</strong><small>Crear un par de claves.</small></div><i data-lucide="arrow-right"></i><div><span>02</span><strong>Cifrar</strong><small>Usar la clave pública.</small></div><i data-lucide="arrow-right"></i><div><span>03</span><strong>Descifrar</strong><small>Usar la clave privada.</small></div></div></article>
+          <article class="panel formula-panel"><span class="eyebrow">FÓRMULAS PRINCIPALES</span><h3>La matemática detrás del proceso</h3><div class="formula-row"><span>Cifrado</span><code>C = M<sup>e</sup> mod n</code></div><div class="formula-row"><span>Descifrado</span><code>M = C<sup>d</sup> mod n</code></div><div class="formula-row"><span>Clave privada</span><code>e · d ≡ 1 (mod φ(n))</code></div></article>
+        </div>
+        <div class="disclaimer"><i data-lucide="info"></i><p><strong>Uso educativo:</strong> esta aplicación implementa RSA básico para aprender sus operaciones. No debe utilizarse para proteger información real o sensible.</p></div>
+      </section>
+
+      <!-- PANTALLA 2: GENERADOR DE CLAVES RSA ====== -->
+      <section class="view" id="view-keys">
+        <!-- Encabezado del generador de claves. -->
+        <div class="page-heading">
+          <div><span class="eyebrow">MÓDULO 01 · GENERACIÓN</span><h1>Generador de <span>claves RSA</span></h1><p>Selecciona o genera los números primos y obtén tus claves.</p></div>
+          <span class="module-tag"><i data-lucide="key-round"></i>Generación RSA</span>
+        </div>
+        <div class="two-column key-generator-layout">
+          <!-- COLUMNA IZQUIERDA: INGRESO Y PARÁMETROS. -->
+          <div class="key-input-column">
+            <!-- SECCIÓN 1: INGRESO DE NÚMEROS PRIMOS. -->
+            <article class="panel key-input-panel">
+              <div class="panel-header"><div><h3>1. Ingreso de números primos</h3><p>Introduce dos números primos diferentes.</p></div><span class="step-badge">PASO 01</span></div>
+              <form id="keyForm" class="form-stack">
+                <!-- Campos para ingresar p y q. -->
+                <div class="field-row">
+                  <label class="field"><span>Primer primo (p)</span><input id="primeP" type="number" min="2" max="1000000" value="17" required><small>Ingresa un número primo.</small></label>
+                  <label class="field"><span>Segundo primo (q)</span><input id="primeQ" type="number" min="2" max="1000000" value="19" required><small>Debe ser diferente de p.</small></label>
+                </div>
+                <div class="message" id="primeValidation" role="status"></div>
+                <label class="field">
+                  <span>Exponente público (e)</span>
+                  <select id="publicE">
+                    <option value="">Automático</option>
+                    <option value="3">3</option>
+                    <option value="5" selected>5</option>
+                    <option value="7">7</option>
+                    <option value="11">11</option>
+                    <option value="17">17</option>
+                    <option value="257">257</option>
+                    <option value="65537">65537</option>
+                  </select>
+                  <small> Debe cumplir MCD(e, φ(n)) = 1.</small>
+                </label>
+                <!-- Botones del formulario. -->
+                <div class="button-row">
+                  <button class="btn btn-primary" type="submit"><i data-lucide="key-round"></i> Generar claves </button>
+                  <button class="btn btn-secondary" type="button" id="keyExample">Cargar ejemplo</button></div>
+                <!-- Mensajes generales de generación y errores. -->
+                <div class="message" id="keyMessage" role="status"></div>
+              </form>
+            </article>
+
+            <article class="panel key-parameters-panel">
+              <div class="panel-header">
+                <div><h3>2. Parámetros de RSA</h3><p>Valores calculados a partir de los números primos.</p></div><span class="step-badge">PASO 02</span></div>
+              <div class="rsa-parameters">
+                <div class="parameter-row"><span class="parameter-formula">  n = p · q = </span><strong id="keyN">—</strong>
+                </div>
+                <div class="parameter-row"><span class="parameter-formula">  φ(n) = (p − 1)(q − 1) = </span><strong id="keyPhi">—</strong>
+                </div>
+                <div class="parameter-row"><span class="parameter-formula">  e (exponente público) = </span><strong id="keyEValue">—</strong></div>
+                <div class="parameter-row"><span class="parameter-formula">  d (exponente privado) = </span><strong id="keyD">—</strong>
+                </div>
+              </div>
+            </article>
+          </div>
+          <!-- COLUMNA DERECHA: RESULTADOS Y PROCEDIMIENTO. -->
+          <div class="key-result-column">
+            <article class="panel key-result-panel">
+              <div class="panel-header">
+                <div><h3>Resultado</h3><p>Tu par de claves RSA.</p></div><span class="live-tag"><span></span>RESULTADO</span>
+              </div>
+              <div class="key-status" id="keyStatus" role="status"><i data-lucide="info"></i><span>Genera tus claves para visualizar el resultado.</span></div>
+              <div class="key-result empty-state" id="keyResults"><i data-lucide="key-round"></i><strong>Aún no hay claves</strong><p>Completa los parámetros y genera tu par de claves RSA.</p>
+              </div>
+            </article>
+            <article class="panel key-procedure-panel">
+              <details id="keyStepsDetails" class="key-steps-details">
+                <summary><span><i data-lucide="list-checks"></i>Ver procedimiento paso a paso</span><i data-lucide="chevron-down" class="summary-arrow"></i></summary>
+                <div class="key-procedure-content"><p>Observa cómo se construyen las claves mediante operaciones matemáticas.</p>
+                <div id="keySteps" class="steps-list empty-copy">Genera las claves para visualizar el desarrollo matemático.</div>
+                </div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 3: CIFRADO DE MENSAJES=============== -->
+      <section class="view" id="view-encrypt">
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">MÓDULO 02 · CIFRADO</span>
+            <h1>Cifrado de <span>mensajes</span></h1>
+            <p>Convierte un mensaje de texto en un mensaje cifrado usando la clave pública.</p>
+          </div>
+          <span class="module-tag"><i data-lucide="lock"></i> Cifrado RSA</span>
+        </div>
+        <article class="panel alphabet-reference-panel" aria-label="Tabla de equivalencias del abecedario">
+          <div class="alphabet-reference-heading">
+            <div><h3>Tabla de equivalencias del abecedario</h3><p>Consulta el valor numérico de cada letra para realizar el cifrado.</p></div>
+            <span class="step-badge">A = 0 · Z = 25</span>
+          </div>
+          <div class="alphabet-grid" aria-label="A=0, B=1, hasta Z=25">
+            <div class="alphabet-cell"><strong>A</strong><span>0</span></div>
+            <div class="alphabet-cell"><strong>B</strong><span>1</span></div>
+            <div class="alphabet-cell"><strong>C</strong><span>2</span></div>
+            <div class="alphabet-cell"><strong>D</strong><span>3</span></div>
+            <div class="alphabet-cell"><strong>E</strong><span>4</span></div>
+            <div class="alphabet-cell"><strong>F</strong><span>5</span></div>
+            <div class="alphabet-cell"><strong>G</strong><span>6</span></div>
+            <div class="alphabet-cell"><strong>H</strong><span>7</span></div>
+            <div class="alphabet-cell"><strong>I</strong><span>8</span></div>
+            <div class="alphabet-cell"><strong>J</strong><span>9</span></div>
+            <div class="alphabet-cell"><strong>K</strong><span>10</span></div>
+            <div class="alphabet-cell"><strong>L</strong><span>11</span></div>
+            <div class="alphabet-cell"><strong>M</strong><span>12</span></div>
+            <div class="alphabet-cell"><strong>N</strong><span>13</span></div>
+            <div class="alphabet-cell"><strong>O</strong><span>14</span></div>
+            <div class="alphabet-cell"><strong>P</strong><span>15</span></div>
+            <div class="alphabet-cell"><strong>Q</strong><span>16</span></div>
+            <div class="alphabet-cell"><strong>R</strong><span>17</span></div>
+            <div class="alphabet-cell"><strong>S</strong><span>18</span></div>
+            <div class="alphabet-cell"><strong>T</strong><span>19</span></div>
+            <div class="alphabet-cell"><strong>U</strong><span>20</span></div>
+            <div class="alphabet-cell"><strong>V</strong><span>21</span></div>
+            <div class="alphabet-cell"><strong>W</strong><span>22</span></div>
+            <div class="alphabet-cell"><strong>X</strong><span>23</span></div>
+            <div class="alphabet-cell"><strong>Y</strong><span>24</span></div>
+            <div class="alphabet-cell"><strong>Z</strong><span>25</span></div>
+          </div>
+          <p class="alphabet-space-note"><strong>Espacio = 26</strong> · La Ñ, tildes, números y símbolos no forman parte de esta tabla.</p>
+          <p class="alphabet-space-note"><strong>Importante:</strong> para cifrar todos los valores de esta tabla, el módulo n debe ser mayor que 26.</p>
+        </article>
+        <div class="two-column encrypt-layout">
+          <!-- COLUMNA IZQUIERDA: MENSAJE Y CLAVE PÚBLICA. -->
+          <div class="encrypt-input-column">
+            <article class="panel encrypt-input-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>1. Mensaje original</h3>
+                  <p>Escribe un mensaje utilizando letras de A a Z y espacios.</p>
+                </div>
+                <span class="step-badge">ENTRADA</span>
+              </div>
+              <form id="encryptForm" class="form-stack">
+                <label class="field">
+                  <span>Texto del mensaje</span>
+                  <textarea id="plainText" rows="5" maxlength="500" placeholder="Ejemplo: HOLA RSA" required>Hola RSA</textarea>
+                  <small id="plainCount">8 / 500 caracteres</small>
+                </label>
+                <div class="encrypt-key-box">
+                  <div class="encrypt-key-heading">
+                    <i data-lucide="key-round"></i>
+                    <strong>2. Clave pública</strong>
+                  </div>
+                  <div class="key-inline" id="encryptKeyInfo">
+                    Primero genera un par de claves RSA.
+                  </div>
+                </div>
+                <div class="encrypt-actions">
+                  <button class="btn btn-primary encrypt-submit" type="submit">
+                    <i data-lucide="lock"></i> Cifrar mensaje
+                  </button>
+                  <button class="btn btn-secondary" type="button" id="encryptExample">
+                    Usar ejemplo
+                  </button>
+                </div>
+                <div class="message" id="encryptMessage" role="status"></div>
+              </form>
+            </article>
+          </div>
+
+          <!-- COLUMNA DERECHA: RESULTADO Y PROCEDIMIENTO. -->
+          <div class="encrypt-output-column">
+            <article class="panel encrypt-result-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Resultados del cifrado</h3>
+                  <p>Representación numérica del mensaje.</p>
+                </div>
+                <span class="live-tag"><span></span>RESULTADO</span>
+              </div>
+              <div class="cipher-result-heading">
+                <i data-lucide="file-digit"></i>
+                <strong>Mensaje cifrado (en números)</strong>
+              </div>
+              <div id="cipherOutput" class="output-box empty-state">
+                <i data-lucide="binary"></i>
+                <strong>Esperando mensaje</strong>
+                <p>El resultado aparecerá después del cifrado.</p>
+              </div>
+              <button class="btn btn-secondary full-btn copy-cipher-btn" id="copyCipher" type="button" disabled>
+                <i data-lucide="copy"></i> Copiar mensaje cifrado
+              </button>
+            </article>
+            <article class="panel encrypt-procedure-panel">
+              <div class="panel-header">
+                <div>
+                  <h3><i data-lucide="list-checks"></i> Procedimiento paso a paso</h3>
+                  <p>Conoce las operaciones realizadas para cifrar tu mensaje.</p>
+                </div>
+                <span class="step-badge">PROCESO</span>
+              </div>
+              <div id="encryptSteps" class="steps-list empty-copy">
+                Cifra un mensaje para ver el procedimiento.
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA 4: DESCIFRADO DE MENSAJES===== -->
+<section class="view" id="view-decrypt">
+  <!-- Encabezado de la pantalla. -->
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">MÓDULO 03 · DESCIFRADO</span>
+      <h1>Descifrado de <span>mensajes</span></h1>
+      <p>Recupera el mensaje original usando la clave privada.</p>
+    </div>
+    <span class="module-tag">
+      <i data-lucide="unlock"></i>
+      Descifrado RSA
+    </span>
+  </div>
+        <article class="panel alphabet-reference-panel" aria-label="Tabla de equivalencias del abecedario">
+          <div class="alphabet-reference-heading">
+            <div><h3>Tabla de equivalencias del abecedario</h3><p>Consulta el valor numérico de cada letra para realizar el cifrado.</p></div>
+            <span class="step-badge">A = 0 · Z = 25</span>
+          </div>
+          <div class="alphabet-grid" aria-label="A=0, B=1, hasta Z=25">
+            <div class="alphabet-cell"><strong>A</strong><span>0</span></div>
+            <div class="alphabet-cell"><strong>B</strong><span>1</span></div>
+            <div class="alphabet-cell"><strong>C</strong><span>2</span></div>
+            <div class="alphabet-cell"><strong>D</strong><span>3</span></div>
+            <div class="alphabet-cell"><strong>E</strong><span>4</span></div>
+            <div class="alphabet-cell"><strong>F</strong><span>5</span></div>
+            <div class="alphabet-cell"><strong>G</strong><span>6</span></div>
+            <div class="alphabet-cell"><strong>H</strong><span>7</span></div>
+            <div class="alphabet-cell"><strong>I</strong><span>8</span></div>
+            <div class="alphabet-cell"><strong>J</strong><span>9</span></div>
+            <div class="alphabet-cell"><strong>K</strong><span>10</span></div>
+            <div class="alphabet-cell"><strong>L</strong><span>11</span></div>
+            <div class="alphabet-cell"><strong>M</strong><span>12</span></div>
+            <div class="alphabet-cell"><strong>N</strong><span>13</span></div>
+            <div class="alphabet-cell"><strong>O</strong><span>14</span></div>
+            <div class="alphabet-cell"><strong>P</strong><span>15</span></div>
+            <div class="alphabet-cell"><strong>Q</strong><span>16</span></div>
+            <div class="alphabet-cell"><strong>R</strong><span>17</span></div>
+            <div class="alphabet-cell"><strong>S</strong><span>18</span></div>
+            <div class="alphabet-cell"><strong>T</strong><span>19</span></div>
+            <div class="alphabet-cell"><strong>U</strong><span>20</span></div>
+            <div class="alphabet-cell"><strong>V</strong><span>21</span></div>
+            <div class="alphabet-cell"><strong>W</strong><span>22</span></div>
+            <div class="alphabet-cell"><strong>X</strong><span>23</span></div>
+            <div class="alphabet-cell"><strong>Y</strong><span>24</span></div>
+            <div class="alphabet-cell"><strong>Z</strong><span>25</span></div>
+          </div>
+          <p class="alphabet-space-note"><strong>Espacio = 26</strong> · La Ñ, tildes, números y símbolos no forman parte de esta tabla.</p>
+          <p class="alphabet-space-note"><strong>Importante:</strong> para cifrar todos los valores de esta tabla, el módulo n debe ser mayor que 26.</p>
+        </article>
+
+  <div class="two-column decrypt-layout">
+    <!-- COLUMNA IZQUIERDA: ENTRADA DEL MENSAJE. -->
+    <div class="decrypt-input-column">
+      <!-- PANEL 1: MENSAJE CIFRADO. -->
+      <article class="panel decrypt-input-panel">
+        <div class="panel-header">
+          <div>
+            <h3>1. Mensaje cifrado</h3>
+            <p>Introduce los números del mensaje que deseas recuperar.</p>
+          </div>
+          <span class="step-badge">ENTRADA</span>
+        </div>
+        <form id="decryptForm" class="form-stack">
+          <label class="field">
+            <span>Mensaje cifrado (en números)</span>
+            <textarea
+              id="cipherText"
+              rows="5"
+              placeholder="Ejemplo: 13, 49, 11, 0..."
+              required
+            ></textarea>
+            <small>Introduce los números cifrados obtenidos al aplicar RSA a cada letra de la tabla.</small>
+          </label>
+          <div class="decrypt-key-box">
+            <div class="decrypt-key-heading">
+              <i data-lucide="key-round"></i>
+              <strong>2. Clave privada</strong>
+            </div>
+            <div class="key-inline" id="decryptKeyInfo">
+              Primero genera un par de claves RSA.
+            </div>
+          </div>
+          <div class="decrypt-actions">
+            <button class="btn btn-primary decrypt-submit" type="submit">
+              <i data-lucide="unlock"></i>
+              Descifrar mensaje
+            </button>
+            <button class="btn btn-secondary" type="button" id="pasteCipher">
+              <i data-lucide="clipboard"></i>
+              Pegar último cifrado
+            </button>
+          </div>
+          <div class="message" id="decryptMessage" role="status"></div>
+        </form>
+      </article>
+    </div>
+
+    <!-- COLUMNA DERECHA: RESULTADO Y PROCEDIMIENTO. -->
+    <div class="decrypt-output-column">
+      <article class="panel decrypt-result-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resultado</h3>
+            <p>Mensaje original recuperado.</p>
+          </div>
+          <span class="live-tag">
+            <span></span>
+            RESULTADO
+          </span>
+        </div>
+        <div class="decrypt-status" id="decryptStatus" role="status">
+          <i data-lucide="info"></i>
+          <span>Esperando el descifrado del mensaje.</span>
+        </div>
+        <div id="plainOutput" class="output-box empty-state">
+          <i data-lucide="file-check"></i>
+          <strong>Mensaje original</strong>
+          <p>El texto recuperado aparecerá aquí.</p>
+        </div>
+      </article>
+      <article class="panel decrypt-procedure-panel">
+        <div class="panel-header">
+          <div>
+            <h3>
+              <i data-lucide="list-checks"></i>
+              Procedimiento paso a paso
+            </h3>
+            <p>Observa cómo se recupera el mensaje original.</p>
+          </div>
+          <span class="step-badge">PROCESO</span>
+        </div>
+        <div id="decryptSteps" class="steps-list empty-copy">
+          Descifra un mensaje para visualizar el procedimiento.
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+      <!-- PANTALLA 5: LABORATORIO MATEMÁTICO=============== -->
+<section class="view" id="view-math">
+  <div class="page-heading">
+    <div>
+      <span class="eyebrow">MÓDULO 04 · FUNDAMENTOS</span>
+      <h1>Laboratorio <span>matemático</span></h1>
+      <p>Realiza operaciones fundamentales utilizadas en RSA.</p>
+    </div>
+    <span class="module-tag">
+      <i data-lucide="calculator"></i>
+      Laboratorio RSA
+    </span>
+  </div>
+
+  <div class="math-tabs" role="tablist" aria-label="Operaciones matemáticas">
+
+    <button class="math-tab active" type="button" data-math-tab="modulo">
+      Módulo
+    </button>
+
+    <button class="math-tab" type="button" data-math-tab="mcd">
+      MCD
+    </button>
+
+    <button class="math-tab" type="button" data-math-tab="congruencias">
+      Congruencias
+    </button>
+
+    <button class="math-tab" type="button" data-math-tab="inverso">
+      Inverso modular
+    </button>
+
+  </div>
+  <div class="math-workspace">
+    <div class="math-tab-content active" data-math-content="modulo">
+
+      <!-- Columna izquierda: datos de entrada. -->
+      <article class="panel math-input-panel">
+
+        <div class="panel-header">
+          <div>
+            <h3>Calcular módulo</h3>
+            <p>Encuentra el residuo de una división entera.</p>
+          </div>
+          <span class="step-badge">OPERACIÓN 01</span>
+        </div>
+        <form id="modForm" class="form-stack">
+
+          <label class="field">
+            <span>Valor a</span>
+            <input id="modA" type="number" value="187" required>
+          </label>
+
+          <label class="field">
+            <span>Módulo m</span>
+            <input id="modM" type="number" value="160" min="1" required>
+          </label>
+          <button class="btn btn-primary math-calculate-btn" type="submit">
+            <i data-lucide="calculator"></i>
+            Calcular
+          </button>
+        </form>
+      </article>
+
+      <article class="panel math-result-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resultado</h3>
+            <p>Operación y desarrollo matemático.</p>
+          </div>
+          <span class="live-tag"><span></span>RESULTADO</span>
+        </div>
+        <div id="modResult" class="math-result-display">
+          <div class="math-operation">
+            187 mod 160 = 27
+          </div>
+        </div>
+        <div class="math-procedure">
+          <h4>Procedimiento</h4>
+          <div id="modSteps" class="math-steps">
+            <div class="math-explanation">
+              <span class="math-step-number">1</span>
+              <div>
+                <strong>Dividir 187 entre 160.</strong>
+                <p>187 = 160 × 1 + 27</p>
+              </div>
+            </div>
+
+            <div class="math-explanation">
+              <span class="math-step-number">2</span>
+              <div>
+                <strong>Identificar el residuo.</strong>
+                <p>El residuo de la división es 27.</p>
+              </div>
+            </div>
+
+            <div class="math-explanation">
+              <span class="math-step-number">3</span>
+              <div>
+                <strong>Obtener el resultado.</strong>
+                <p>187 mod 160 = 27.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="math-tab-content" data-math-content="mcd" hidden>
+      <article class="panel math-input-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Máximo común divisor (MCD)</h3>
+            <p>Calcula el mayor divisor común de dos números.</p>
+          </div>
+          <span class="step-badge">OPERACIÓN 02</span>
+        </div>
+
+        <form id="gcdForm" class="form-stack">
+          <label class="field">
+            <span>Valor a</span>
+            <input id="gcdA" type="number" value="288" required>
+          </label>
+          <label class="field">
+            <span>Valor b</span>
+            <input id="gcdB" type="number" value="160" required>
+          </label>
+          <button class="btn btn-primary math-calculate-btn" type="submit">
+            <i data-lucide="calculator"></i>
+            Calcular MCD
+          </button>
+        </form>
+      </article>
+
+      <article class="panel math-result-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resultado</h3>
+            <p>Máximo común divisor de los valores ingresados.</p>
+          </div>
+        </div>
+        <div id="gcdResult" class="math-result-display">
+          <div class="math-placeholder">
+            Realiza una operación para visualizar el resultado.
+          </div>
+        </div>
+
+        <div class="math-procedure">
+          <h4>Procedimiento</h4>
+          <div id="gcdSteps" class="math-steps">
+            <p class="math-empty">Aquí aparecerán los pasos del algoritmo de Euclides.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="math-tab-content" data-math-content="congruencias" hidden>
+
+      <article class="panel math-input-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resolver congruencias</h3>
+            <p>Resuelve una ecuación de la forma ax ≡ b (mod m).</p>
+          </div>
+          <span class="step-badge">OPERACIÓN 03</span>
+        </div>
+        <form id="congruenceForm" class="form-stack">
+          <label class="field">
+            <span>Coeficiente a</span>
+            <input id="congA" type="number" value="3" required>
+          </label>
+          <label class="field">
+            <span>Valor b</span>
+            <input id="congB" type="number" value="6" required>
+          </label>
+          <label class="field">
+            <span>Módulo m</span>
+            <input id="congM" type="number" value="9" min="1" required>
+          </label>
+          <button class="btn btn-primary math-calculate-btn" type="submit">
+            <i data-lucide="calculator"></i>
+            Resolver congruencia
+          </button>
+        </form>
+      </article>
+
+      <article class="panel math-result-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resultado</h3>
+            <p>Solución de la congruencia lineal.</p>
+          </div>
+        </div>
+
+        <div id="congruenceResult" class="math-result-display">
+          <div class="math-placeholder">
+            La solución aparecerá aquí.
+          </div>
+        </div>
+
+        <div class="math-procedure">
+          <h4>Procedimiento</h4>
+          <div id="congruenceSteps" class="math-steps">
+            <p class="math-empty">Aquí se mostrarán las operaciones para resolver la congruencia.</p>
+          </div>
+        </div>
+
+      </article>
+    </div>
+
+    <div class="math-tab-content" data-math-content="inverso" hidden>
+      <article class="panel math-input-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Calcular inverso modular</h3>
+            <p>Encuentra el inverso utilizando Euclides extendido.</p>
+          </div>
+          <span class="step-badge">OPERACIÓN 04</span>
+        </div>
+        <form id="inverseForm" class="form-stack">
+          <label class="field">
+            <span>Valor a</span>
+            <input id="invA" type="number" value="7" required>
+          </label>
+          <label class="field">
+            <span>Módulo m</span>
+            <input id="invM" type="number" value="160" min="2" required>
+          </label>
+          <button class="btn btn-primary math-calculate-btn" type="submit">
+            <i data-lucide="calculator"></i>
+            Calcular inverso
+          </button>
+        </form>
+      </article>
+
+      <article class="panel math-result-panel">
+        <div class="panel-header">
+          <div>
+            <h3>Resultado</h3>
+            <p>Inverso multiplicativo módulo m.</p>
+          </div>
+        </div>
+        <div id="inverseResult" class="math-result-display">
+          <div class="math-placeholder">
+            El inverso modular aparecerá aquí.
+          </div>
+        </div>
+
+        <div class="math-procedure">
+          <h4>Procedimiento</h4>
+          <div id="inverseSteps" class="math-steps">
+            <p class="math-empty">Aquí aparecerán los pasos del algoritmo extendido de Euclides.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <article class="panel math-concepts-panel">
+    <div class="panel-header">
+      <div>
+        <h3>Conceptos fundamentales</h3>
+        <p>Operaciones matemáticas utilizadas en RSA.</p>
+      </div>
+      <span class="step-badge">TEORÍA</span>
+    </div>
+    <div class="concept-grid">
+      <div>
+        <span class="concept-symbol">mod</span>
+        <strong>Aritmética modular</strong>
+        <p>Permite trabajar con residuos de divisiones enteras.</p>
+      </div>
+      <div>
+        <span class="concept-symbol">MCD</span>
+        <strong>Máximo común divisor</strong>
+        <p>Identifica el mayor número que divide exactamente a dos enteros.</p>
+      </div>
+      <div>
+        <span class="concept-symbol">≡</span>
+        <strong>Congruencias</strong>
+        <p>Expresan que dos números tienen el mismo residuo módulo m.</p>
+      </div>
+      <div>
+        <span class="concept-symbol">a⁻¹</span>
+        <strong>Inverso modular</strong>
+        <p>Es el valor x que cumple a · x ≡ 1 (mod m).</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+      <!-- PANTALLA 6: APRENDER RSA======= -->
+<section class="view" id="view-learn">
+  <div class="page-heading learn-heading">
+    <div>
+      <span class="eyebrow">MÓDULO 05 · APRENDIZAJE</span>
+      <h1>Aprender <span>RSA</span></h1>
+      <p>Conoce el funcionamiento del algoritmo, con ejemplos y ejercicios.</p>
+    </div>
+
+    <span class="module-tag">
+      <i data-lucide="graduation-cap"></i>
+      Aprende RSA
+    </span>
+  </div>
+  <div class="learn-tabs" role="tablist" aria-label="Secciones de aprendizaje">
+
+    <button
+      class="learn-tab active"
+      type="button"
+      data-learn-tab="theory"
+      role="tab"
+      aria-selected="true">
+      Teoría
+    </button>
+
+    <button
+      class="learn-tab"
+      type="button"
+      data-learn-tab="example"
+      role="tab"
+      aria-selected="false">
+      Ejemplo guiado
+    </button>
+  </div>
+
+  <div class="learn-content active" data-learn-content="theory">
+
+    <!-- COLUMNA IZQUIERDA: ÍNDICE DE TEMAS -->
+    <aside class="panel learn-sidebar">
+
+      <div class="learn-sidebar-title">
+        <i data-lucide="book-open"></i>
+        <strong>Contenido</strong>
+      </div>
+
+      <nav class="learn-topic-list" aria-label="Temas de RSA">
+
+        <button class="learn-topic" type="button" data-topic="intro">
+          <span class="topic-number">1</span>
+          <span>¿Qué es RSA?</span>
+        </button>
+
+        <button class="learn-topic active" type="button" data-topic="keys">
+          <span class="topic-number">2</span>
+          <span>Generación de claves</span>
+        </button>
+
+        <button class="learn-topic" type="button" data-topic="encryption">
+          <span class="topic-number">3</span>
+          <span>Cifrado de mensajes</span>
+        </button>
+
+        <button class="learn-topic" type="button" data-topic="decryption">
+          <span class="topic-number">4</span>
+          <span>Descifrado de mensajes</span>
+        </button>
+
+      </nav>
+    </aside>
+
+    <!-- COLUMNA CENTRAL: CONTENIDO TEÓRICO -->
+    <article class="panel learn-theory-panel">
+      <div class="learn-topic-content" data-topic-content="intro" hidden>
+        <span class="learn-section-label">FUNDAMENTOS DE CRIPTOGRAFÍA</span>
+        <h2>¿Qué es RSA?</h2>
+        <p>
+          RSA es un algoritmo de criptografía asimétrica que permite
+          cifrar y descifrar información utilizando dos claves diferentes:
+          una clave pública y una clave privada.
+        </p>
+        <div class="learn-info-card">
+          <div class="learn-info-icon blue">
+            <i data-lucide="key-round"></i>
+          </div>
+          <div>
+            <strong>Clave pública</strong>
+            <p>Se utiliza para cifrar los mensajes y puede compartirse con otras personas.</p>
+          </div>
+        </div>
+
+        <div class="learn-info-card">
+          <div class="learn-info-icon violet">
+            <i data-lucide="lock-keyhole"></i>
+          </div>
+          <div>
+            <strong>Clave privada</strong>
+            <p>Se utiliza para descifrar los mensajes y debe mantenerse en secreto.</p>
+          </div>
+        </div>
+
+        <div class="learn-highlight">
+          <i data-lucide="lightbulb"></i>
+          <p>
+            La idea principal de RSA es que cualquier persona pueda
+            cifrar un mensaje con la clave pública, pero solamente
+            quien posee la clave privada pueda recuperarlo.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="learn-topic-content active" data-topic-content="keys">
+        <span class="learn-section-label">ETAPA 01 · GENERACIÓN</span>
+        <h2>Generación de claves</h2>
+        <p>
+          Se eligen dos números primos p y q, y se calculan
+          los valores n, φ(n), e y d.
+        </p>
+        <div class="learn-steps-card">
+          <h3>Pasos para generar las claves</h3>
+          <div class="learn-step">
+            <span>1</span>
+            <div>
+              <strong>Elegir p y q.</strong>
+              <p>Seleccionar dos números primos diferentes.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>2</span>
+            <div>
+              <strong>Calcular n = p · q.</strong>
+              <p>Multiplicar los dos números primos.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>3</span>
+            <div>
+              <strong>Calcular φ(n).</strong>
+              <p>Utilizar la fórmula φ(n) = (p − 1)(q − 1).</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>4</span>
+            <div>
+              <strong>Elegir el exponente público e.</strong>
+              <p>Debe cumplir que MCD(e, φ(n)) = 1.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>5</span>
+            <div>
+              <strong>Calcular el exponente privado d.</strong>
+              <p>Encontrar el inverso modular de e módulo φ(n).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-formula-box">
+          <span>Condición matemática</span>
+          <strong>e · d ≡ 1 (mod φ(n))</strong>
+        </div>
+      </div>
+
+      <div class="learn-topic-content" data-topic-content="encryption" hidden>
+        <span class="learn-section-label">ETAPA 02 · CIFRADO</span>
+        <h2>Cifrado de mensajes</h2>
+        <p>
+          El cifrado transforma el mensaje original en valores numéricos
+          utilizando la clave pública del destinatario.
+        </p>
+        <div class="learn-steps-card">
+          <h3>Pasos del cifrado</h3>
+          <div class="learn-step">
+            <span>1</span>
+            <div>
+              <strong>Escribir el mensaje.</strong>
+              <p>Ingresar el texto que se desea proteger.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>2</span>
+            <div>
+              <strong>Convertir las letras en números.</strong>
+              <p>Representar cada carácter mediante un valor numérico.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>3</span>
+            <div>
+              <strong>Aplicar la operación RSA.</strong>
+              <p>Elevar cada valor a la potencia e y calcular el módulo n.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>4</span>
+            <div>
+              <strong>Obtener el mensaje cifrado.</strong>
+              <p>Mostrar los valores numéricos resultantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="learn-formula-box">
+          <span>Fórmula de cifrado</span>
+          <strong>C = M<sup>e</sup> mod n</strong>
+        </div>
+      </div>
+
+      <div class="learn-topic-content" data-topic-content="decryption" hidden>
+
+        <span class="learn-section-label">ETAPA 03 · DESCIFRADO</span>
+
+        <h2>Descifrado de mensajes</h2>
+
+        <p>
+          El descifrado permite recuperar el mensaje original
+          utilizando el exponente privado d.
+        </p>
+
+        <div class="learn-steps-card">
+          <h3>Pasos del descifrado</h3>
+          <div class="learn-step">
+            <span>1</span>
+            <div>
+              <strong>Ingresar el mensaje cifrado.</strong>
+              <p>Introducir los valores numéricos obtenidos durante el cifrado.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>2</span>
+            <div>
+              <strong>Utilizar la clave privada.</strong>
+              <p>Aplicar el exponente privado d y el módulo n.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>3</span>
+            <div>
+              <strong>Recuperar los valores originales.</strong>
+              <p>Recuperar los valores numéricos de cada letra.</p>
+            </div>
+          </div>
+
+          <div class="learn-step">
+            <span>4</span>
+            <div>
+              <strong>Reconstruir el mensaje.</strong>
+              <p>Convertir los números recuperados en letras mediante la tabla.</p>
+            </div>
+          </div>
+
+        </div>
+        <div class="learn-formula-box">
+          <span>Fórmula de descifrado</span>
+          <strong>M = C<sup>d</sup> mod n</strong>
+        </div>
+      </div>
+    </article>
+
+    <aside class="panel learn-example-panel">
+      <div class="learn-example-heading">
+        <i data-lucide="calculator"></i>
+        <strong>Ejemplo numérico</strong>
+      </div>
+      <p>Utilizaremos los siguientes valores:</p>
+      <div class="learn-example-values">
+        <div><span>p</span><strong>11</strong></div>
+        <div><span>q</span><strong>17</strong></div>
+        <div><span>n</span><strong>187</strong></div>
+        <div><span>φ(n)</span><strong>160</strong></div>
+        <div><span>e</span><strong>7</strong></div>
+        <div><span>d</span><strong>23</strong></div>
+      </div>
+
+      <div class="learn-key-result public">
+        <span>Clave pública</span>
+        <strong>(7, 187)</strong>
+      </div>
+
+      <div class="learn-key-result private">
+        <span>Clave privada</span>
+        <strong>(23, 187)</strong>
+      </div>
+
+      <div class="learn-example-note">
+        <i data-lucide="info"></i>
+        <p>
+          Estos valores corresponden a un ejemplo pequeño
+          para comprender las operaciones matemáticas.
+        </p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="learn-content" data-learn-content="example" hidden>
+    <article class="panel learn-full-panel">
+      <span class="learn-section-label">APLICACIÓN PRÁCTICA</span>
+      <h2>Ejemplo guiado de RSA</h2>
+      <p>
+        Observa cómo se generan las claves y cómo se cifra y
+        descifra un mensaje utilizando un ejemplo numérico.
+      </p>
+      <div class="guided-example-grid">
+
+        <div class="guided-example-card">
+          <span class="guided-number">01</span>
+          <h3>Generación de claves</h3>
+          <p>Elegimos dos números primos.</p>
+          <div class="guided-formula">p = 11, q = 17</div>
+          <div class="guided-formula">n = 11 × 17 = 187</div>
+          <div class="guided-formula">φ(n) = 10 × 16 = 160</div>
+          <div class="guided-formula">e = 7</div>
+          <div class="guided-formula">d = 23</div>
+        </div>
+
+        <div class="guided-example-card">
+          <span class="guided-number">02</span>
+          <h3>Cifrado del mensaje</h3>
+          <p>Utilizamos la clave pública para transformar el mensaje.</p>
+          <div class="guided-formula">Clave pública = (7, 187)</div>
+          <div class="guided-formula">C = M⁷ mod 187</div>
+          <p class="guided-explanation">
+            Cada valor numérico del mensaje se procesa mediante
+            la operación de cifrado RSA.
+          </p>
+        </div>
+
+        <div class="guided-example-card">
+          <span class="guided-number">03</span>
+          <h3>Descifrado del mensaje</h3>
+          <p>Utilizamos la clave privada para recuperar el mensaje.</p>
+          <div class="guided-formula">Clave privada = (23, 187)</div>
+          <div class="guided-formula">M = C²³ mod 187</div>
+          <p class="guided-explanation">
+            Se recuperan los valores originales y se reconstruye
+            el texto.
+          </p>
+        </div>
+      </div>
+
+      <div class="learn-highlight">
+        <i data-lucide="lightbulb"></i>
+        <p>
+          El objetivo del ejemplo es comprender cómo se relacionan
+          la generación de claves, el cifrado y el descifrado.
+        </p>
+      </div>
+    </article>
+  </div>
+</section>
+    </main>
+  </div>
+  <script src="https://unpkg.com/lucide@latest"></script> 
+  <script src="script.js" defer></script> 
+</body>
+</html>
